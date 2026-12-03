@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#2a1830">
+<title>Special Spoon</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #14081a; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+  body { display: flex; align-items: center; justify-content: center; font-family: "Trebuchet MS", "Segoe UI", Verdana, sans-serif; }
+  #game { display: block; image-rendering: auto; box-shadow: 0 0 60px rgba(0,0,0,0.6); }
+  #loading { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; color: #ffd24a; font-size: 28px; font-weight: bold; letter-spacing: 2px; }
+  #touch { position: fixed; inset: 0; pointer-events: none; display: none; }
+  body.touch.playing #touch { display: block; pointer-events: auto; }
+  #touch .btn { position: absolute; width: 19vmin; height: 19vmin; max-width: 96px; max-height: 96px; border-radius: 50%; background: rgba(255,255,255,0.16); border: 3px solid rgba(255,255,255,0.45); color: rgba(255,255,255,0.9); font-size: min(6vmin, 28px); font-weight: bold; display: flex; align-items: center; justify-content: center; box-sizing: border-box; }
+  #touch .btn.on { background: rgba(255,210,74,0.5); }
+  #touch [data-act="left"]  { left: 3vmin;  bottom: 4vmin; }
+  #touch [data-act="right"] { left: calc(3vmin + min(21vmin, 104px)); bottom: 4vmin; }
+  #touch [data-act="down"]  { left: calc(3vmin + min(12vmin, 58px)); bottom: calc(4vmin + min(20vmin, 98px)); width: 14vmin; height: 14vmin; font-size: min(4.5vmin, 22px); }
+  #touch [data-act="throw"] { right: calc(4vmin + min(21vmin, 104px)); bottom: 4vmin; font-size: min(4vmin, 18px); }
+  #touch [data-act="jump"]  { right: 4vmin; bottom: calc(4vmin + min(9vmin, 44px)); width: 22vmin; height: 22vmin; max-width: 108px; max-height: 108px; font-size: min(4.5vmin, 20px); }
+  #touch [data-act="pause"] { right: 3vmin; top: 3vmin; width: 11vmin; height: 11vmin; font-size: min(4vmin, 20px); }
+  #rotate { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; flex-direction: column; gap: 14px; background: #14081a; color: #ffd24a; font-size: 22px; font-weight: bold; text-align: center; padding: 30px; }
+  #rotate span { font-size: 64px; }
+  @media (orientation: portrait) { body.touch #rotate { display: flex; } }
+</style>
+</head>
+<body>
+  <canvas id="game" width="960" height="540"></canvas>
+  <div id="loading">Stirring the soup...</div>
+  <div id="touch">
+    <div class="btn" data-act="left">&#9664;</div>
+    <div class="btn" data-act="right">&#9654;</div>
+    <div class="btn" data-act="down">&#9660;</div>
+    <div class="btn" data-act="throw">THROW</div>
+    <div class="btn" data-act="jump">JUMP</div>
+    <div class="btn" data-act="pause">II</div>
+  </div>
+  <div id="rotate"><span>&#8635;</span>Turn your device sideways to play Special Spoon</div>
+  <script src="js/engine.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/levels.js"></script>
+  <script src="js/world.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
